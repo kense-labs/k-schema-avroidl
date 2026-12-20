@@ -1,4 +1,4 @@
-namespace core;
+namespace schema_avroidl_core;
 
 import std;
 

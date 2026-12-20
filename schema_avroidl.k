@@ -1,7 +1,7 @@
 namespace schema_avroidl;
 
 import std;
-import .internal.core;
+import .internal.schema_avroidl_core;
 
 struct AvroField {
     name:     u8[..23] = "",
@@ -50,7 +50,7 @@ fn read_schema(idl: const u8[:], out: AvroRecord&) -> i64 {
                 nullable = true;
                 ft = ft[..ft.len - 1];
             }
-            if !core::is_avro_prim(ft) { return 2; }
+            if !schema_avroidl_core::is_avro_prim(ft) { return 2; }
             if fname.len == 0 || fname.len > 23 || next.count >= 16 { return 1; }
             var dup_field = false;
             for i in next.count {
