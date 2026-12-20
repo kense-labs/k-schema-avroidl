@@ -1,0 +1,8 @@
+{
+  "scope": "Avro IDL 记录模式解析器 (record Name { type field; })，支持可空联合 union { null, T } 与重复字段拒绝。",
+  "domain": "覆盖 Avro 原生类型、可空联合、重复字段名与非法类型共 32 组样本。",
+  "mutant": [
+    "if dup_field {",
+    "if dup_field && false {"
+  ]
+}
