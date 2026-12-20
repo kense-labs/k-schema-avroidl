@@ -1,6 +1,6 @@
 # k-schema-avroidl
 
-K0390 · 记录模式生成 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0390 · 记录模式生成 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Avro IDL 记录模式解析器 (record Name { type field; })，支持可空联合 union { null, T } 与重复字段拒绝。
 
@@ -11,7 +11,7 @@ Avro IDL 记录模式解析器 (record Name { type field; })，支持可空联�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import schema_avroidl;`：
 
 ```sh
-k add kense-labs/k-schema-avroidl --version "^0.1.0"
+k add kense-labs/k-schema-avroidl --version "^0.1.1"
 k lock
 k audit
 ```
