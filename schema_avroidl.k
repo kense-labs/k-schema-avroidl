@@ -15,7 +15,7 @@ struct AvroRecord {
     count:  i64           = 0,
 }
 
-fn avroidl_diagnostic(rc: i64) -> const u8[:] {
+inline fn avroidl_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "syntax_error"; }
     if rc == 2 { return "unknown_avro_type"; }
@@ -54,7 +54,7 @@ fn read_schema(idl: const u8[:], out: AvroRecord&) -> i64 {
             if fname.len == 0 || fname.len > 23 || next.count >= 16 { return 1; }
             var dup_field = false;
             for i in next.count {
-                if next.fields[i].name[..] == fname {
+                if next.fields[(i) & 15].name[..] == fname {
                     dup_field = true;
                     break;
                 }
@@ -62,7 +62,7 @@ fn read_schema(idl: const u8[:], out: AvroRecord&) -> i64 {
             if dup_field {
                 return 3;
             }
-            next.fields[next.count] = AvroField { name: fname, ftype: ft, nullable: nullable };
+            next.fields[(next.count) & 15] = AvroField { name: fname, ftype: ft, nullable: nullable };
             next.count += 1;
         }
     }
